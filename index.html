@@ -12,6 +12,7 @@
   --muted: #656d76;
   --border: #d0d7de;
   --accent: #0969da;
+  --accent-soft: #ddf4ff;
   --shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
 @media (prefers-color-scheme: dark) {
@@ -22,6 +23,7 @@
     --muted: #8b949e;
     --border: #30363d;
     --accent: #4493f8;
+    --accent-soft: #132436;
     --shadow: 0 1px 3px rgba(0,0,0,0.4);
   }
 }
@@ -30,69 +32,92 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.7;
+  line-height: 1.75;
   min-height: 100vh;
 }
-.wrap { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; }
-.hero { text-align: center; margin-bottom: 64px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 80px 24px 56px; }
+.hero { text-align: center; margin-bottom: 68px; }
 .avatar {
-  width: 112px; height: 112px; border-radius: 50%;
+  width: 116px; height: 116px; border-radius: 50%;
   border: 3px solid var(--border); object-fit: cover;
-  box-shadow: var(--shadow); margin-bottom: 20px;
+  box-shadow: var(--shadow); margin-bottom: 24px;
 }
-h1 { font-size: 32px; font-weight: 650; letter-spacing: -0.5px; margin-bottom: 8px; }
-.tagline { font-size: 17px; color: var(--muted); margin-bottom: 28px; }
+h1 { font-size: 34px; font-weight: 650; letter-spacing: -0.5px; margin-bottom: 10px; }
+.role { color: var(--accent); font-size: 15px; font-weight: 500; margin-bottom: 20px; }
+.tagline { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto 28px; }
+.badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+.badge {
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 13px; padding: 5px 12px; border-radius: 999px;
+}
 .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .link {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 16px; border: 1px solid var(--border);
+  padding: 9px 18px; border: 1px solid var(--border);
   border-radius: 999px; color: var(--text); text-decoration: none;
-  font-size: 14px; transition: border-color .2s, color .2s;
+  font-size: 14px; transition: border-color .2s, color .2s, background .2s;
 }
-.link:hover { border-color: var(--accent); color: var(--accent); }
-section { margin-bottom: 48px; }
-h2 { font-size: 21px; font-weight: 600; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.link.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.link.primary:hover { filter: brightness(1.08); color: #fff; }
+section { margin-bottom: 52px; }
+h2 { font-size: 20px; font-weight: 600; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 p { color: var(--muted); margin-bottom: 12px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
 .card {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; padding: 20px;
+  border-radius: 12px; padding: 22px;
 }
 .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
 .card p { font-size: 14px; margin: 0; }
+.contact-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px; text-align: center;
+}
+.contact-box a { color: var(--accent); text-decoration: none; font-size: 16px; word-break: break-all; }
+.contact-box a:hover { text-decoration: underline; }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 24px; border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <img class="avatar" src="https://avatars.githubusercontent.com/bimengbai?v=4" alt="avatar">
+    <img class="avatar" src="https://avatars.githubusercontent.com/bimengbai?v=4" alt="bimengbai 的头像">
     <h1>bimengbai</h1>
-    <p class="tagline">你好，欢迎来到我的个人主页。这里会放我的项目、笔记和想法。</p>
+    <div class="role">大学本科生</div>
+    <p class="tagline">你好，欢迎来到我的个人主页。在这里记录学习、分享想法，也聊聊对世界的期待。</p>
+    <div class="badges">
+      <span class="badge">大学本科生</span>
+      <span class="badge">爱好世界和平</span>
+      <span class="badge">持续学习中</span>
+    </div>
     <div class="links">
+      <a class="link primary" href="mailto:bimengbai@gmail.com">联系我</a>
       <a class="link" href="https://github.com/bimengbai" target="_blank" rel="noopener">GitHub</a>
-      <a class="link" href="mailto:you@example.com">邮箱</a>
     </div>
   </div>
 
   <section>
     <h2>关于我</h2>
-    <p>一句话介绍你自己：你在做什么、对什么感兴趣。</p>
-    <p>把这段文字替换成你自己的介绍就好。</p>
+    <p>我是一名大学本科生，对新鲜事物保持好奇，正在一步步探索技术世界。</p>
+    <p>我爱好世界和平，相信理解与沟通能让世界变得更好。希望在这个小小的主页里，慢慢留下成长的痕迹。</p>
   </section>
 
   <section>
-    <h2>项目</h2>
+    <h2>兴趣与探索</h2>
     <div class="cards">
-      <div class="card"><h3>项目一</h3><p>用一两句话说明这个项目做了什么、用了什么技术。</p></div>
-      <div class="card"><h3>项目二</h3><p>把卡片复制一份就有第三个、第四个项目。</p></div>
-      <div class="card"><h3>项目三</h3><p>每个卡片都可以加上链接，指向仓库或演示地址。</p></div>
+      <div class="card"><h3>世界和平</h3><p>关注人与人的理解、合作与共处，愿做一些微小但有意义的事。</p></div>
+      <div class="card"><h3>技术学习</h3><p>正在学习编程与开源协作，从第一个仓库开始，边做边学。</p></div>
+      <div class="card"><h3>探索与记录</h3><p>把踩过的坑、学到的东西记下来，也分享给可能需要的人。</p></div>
     </div>
   </section>
 
   <section>
     <h2>联系方式</h2>
-    <p>邮箱：you@example.com</p>
+    <div class="contact-box">
+      <p style="margin-bottom:8px;">想聊聊？欢迎随时发邮件给我。</p>
+      <a href="mailto:bimengbai@gmail.com">bimengbai@gmail.com</a>
+    </div>
   </section>
 
   <footer>用 HTML + CSS 手写 · 托管于 GitHub Pages</footer>
